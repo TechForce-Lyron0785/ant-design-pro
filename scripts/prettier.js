@@ -22,11 +22,11 @@ if (!files.length) {
   return;
 }
 
-files.forEach(async file => {
+files.forEach(file => {
   const options = prettier.resolveConfig.sync(file, {
     config: prettierConfigPath,
   });
-  const fileInfo = await prettier.getFileInfo(file);
+  const fileInfo = prettier.getFileInfo.sync(file);
   try {
     const input = fs.readFileSync(file, 'utf8');
     const withParserOptions = {
@@ -42,7 +42,8 @@ files.forEach(async file => {
     didError = true;
   }
 });
-console.log('\x1b[32m prettier success!');
+
 if (didError) {
   process.exit(1);
 }
+console.log('\x1b[32m prettier success!');
