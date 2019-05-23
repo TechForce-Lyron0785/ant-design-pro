@@ -140,6 +140,10 @@
     "scripts/**/*.js"
   ],
   "create-umi": {
+    "copy": [
+      ["create-umi/README.md", "README.md"],
+      ["create-umi/package.json", "package.json"]
+    ],
     "ignore": [
       ".dockerignore",
       ".git",
@@ -150,10 +154,11 @@
       "lambda",
       "LICENSE",
       "netlify.toml",
-      "*.md",
+      "README.*.md",
       "scripts",
       "azure-pipelines.yml",
-      "docker"
+      "docker",
+      "create-umi"
     ]
   }
 }
